@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Info Card</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+<main class="container" id="app">
+    <section class="panel form" aria-labelledby="formTitle">
+        <div class="header">
+            <div>
+                <h2 id="formTitle">Student Information</h2>
+                <p class="small">Enter student details and press Show Details.</p>
+            </div>
+        </div>
+
+        <form id="studentForm" novalidate>
+            <div class="form-row">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="e.g. Anna Lee" aria-describedby="nameHelp nameError">
+                <div id="nameError" class="error" aria-live="polite"></div>
+            </div>
+
+            <div class="form-row">
+                <label for="dept">Department</label>
+                <input type="text" id="dept" name="dept" placeholder="e.g. Computer Science" aria-describedby="deptHelp deptError">
+                <div id="deptError" class="error" aria-live="polite"></div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" id="btn" aria-pressed="false">Show Details</button>
+                <button type="button" id="resetBtn">Reset</button>
+                <div class="helper">Tip: press Enter to submit the form</div>
+            </div>
+        </form>
+
+        <div class="footer">Made for a small demo — improved UI, accessibility and validation.</div>
+    </section>
+
+    <aside class="panel">
+        <div id="card" class="card" role="region" aria-labelledby="cardTitle">
+            <div class="header-card">
+                <div class="avatar" id="avatar">S</div>
+                <div>
+                    <h3 id="cardTitle">Student</h3>
+                    <p id="cardSub" class="small muted">Student snapshot</p>
+                </div>
+            </div>
+            <div style="margin-top:10px">
+                <p id="cname"></p>
+                <p id="cdept"></p>
+                <p id="winsize"></p>
+            </div>
+        </div>
+    </aside>
+</main>
+
+<!-- ---------------- JS INSIDE SAME FILE ---------------- -->
+<script>
+// improved form logic and accessibility — single script block
+document.addEventListener('DOMContentLoaded', function(){
+    const form = document.getElementById('studentForm');
+    const nameField = document.getElementById('name');
+    const deptField = document.getElementById('dept');
+    const card = document.getElementById('card');
+    const avatar = document.getElementById('avatar');
+    const btn = document.getElementById('btn');
+    const resetBtn = document.getElementById('resetBtn');
+    const cname = document.getElementById('cname');
+    const cdept = document.getElementById('cdept');
+    const winsize = document.getElementById('winsize');
+    const nameError = document.getElementById('nameError');
+    const deptError = document.getElementById('deptError');
+
+    function clearErrors(){
+        nameError.textContent = '';
+        deptError.textContent = '';
+        nameField.classList.remove('input-error');
+        deptField.classList.remove('input-error');
+    }
+
+    function getInitials(s){
+        if(!s) return 'S';
+        const parts = s.trim().split(/\s+/).filter(Boolean);
+        if(parts.length === 0) return 'S';
+        if(parts.length === 1) return parts[0].charAt(0).toUpperCase();
+        return (parts[0].charAt(0)+parts[parts.length-1].charAt(0)).toUpperCase();
+    }
+
+    form.addEventListener('submit', function(e){
+        e.preventDefault();
+        clearErrors();
+        const nameVal = nameField.value.trim();
+        const deptVal = deptField.value.trim();
+        let hasError = false;
+
+        if(nameVal.length === 0){
+            nameError.textContent = 'Please enter a name';
+            nameField.classList.add('input-error');
+            nameField.focus();
+            hasError = true;
+        }
+
+        if(deptVal.length === 0){
+            deptError.textContent = 'Please enter a department';
+            deptField.classList.add('input-error');
+            if(!hasError) deptField.focus();
+            hasError = true;
+        }
+
+        if(hasError) return;
+
+        // set card content
+        cname.textContent = 'Name: ' + nameVal;
+        cdept.textContent = 'Department: ' + deptVal;
+        winsize.textContent = 'Window Size: ' + window.innerWidth + ' x ' + window.innerHeight;
+
+        // initials for avatar
+        avatar.textContent = getInitials(nameVal);
+
+        // show card and update button state
+        card.classList.add('show');
+        btn.setAttribute('aria-pressed','true');
+        btn.textContent = 'Hide Details';
+        card.setAttribute('aria-hidden','false');
+    });
+
+    // button is a submit button; when card is visible, clicking it should hide (prevent submit)
+    btn.addEventListener('click', function(e){
+        if(card.classList.contains('show')){
+            e.preventDefault(); // stop the submit action and hide instead
+            card.classList.remove('show');
+            btn.setAttribute('aria-pressed','false');
+            btn.textContent = 'Show Details';
+            nameField.focus();
+        }
+    });
+
+    resetBtn.addEventListener('click', function(){
+        form.reset();
+        clearErrors();
+        card.classList.remove('show');
+        btn.setAttribute('aria-pressed','false');
+        btn.textContent = 'Show Details';
+        avatar.textContent = 'S';
+        nameField.focus();
+    });
+
+    // update winsize on resize when visible
+    window.addEventListener('resize', function(){
+        if(card.classList.contains('show')){
+            winsize.textContent = 'Window Size: ' + window.innerWidth + ' x ' + window.innerHeight;
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>

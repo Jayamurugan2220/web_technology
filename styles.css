@@ -1,0 +1,128 @@
+/* styles.css - polished UI for Student Info Card demo */
+:root{
+    --bg:#f7fafc;
+    --card:#ffffff;
+    --accent:#0b63ff;
+    --accent-600:#0751d6;
+    --muted:#6b7280;
+    --danger:#d0392b;
+    --radius:12px;
+    --pad:18px;
+    --mw:920px;
+    --glass: rgba(255,255,255,0.7);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family:Segoe UI, Roboto, system-ui, -apple-system, 'Helvetica Neue', Arial;
+    background:linear-gradient(180deg, var(--bg), #edf2ff 60%);
+    color:#0f172a;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding:32px 16px;
+    -webkit-font-smoothing:antialiased;
+}
+
+.container{
+    width:100%;
+    max-width:var(--mw);
+    display:grid;
+    grid-template-columns:1fr 360px;
+    gap:28px;
+    align-items:start;
+}
+
+.panel{
+    background:transparent;
+    padding:18px;
+    border-radius:10px;
+}
+
+.header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.header h2{margin:0;font-weight:700}
+.header p{margin:0;color:var(--muted);font-size:0.95rem}
+
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+input[type="text"]{
+    width:100%;
+    padding:10px 12px;
+    border-radius:8px;
+    border:1px solid #d7dde5;
+    background:linear-gradient(#fff,#fbfdff);
+    font-size:15px;
+    margin-bottom:8px;
+    outline:none;
+    transition:box-shadow .15s ease, border-color .15s ease, transform .06s ease;
+}
+input[type="text"]::placeholder{color:#9aa3b2}
+input[type="text"]:focus{border-color:var(--accent);box-shadow:0 6px 26px rgba(11,99,255,0.08);transform:translateY(-1px)}
+
+.form-row{margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center}
+
+#btn, #resetBtn{
+    display:inline-block;
+    background:var(--accent);
+    color:white;
+    border:0;
+    padding:10px 14px;
+    font-weight:600;
+    border-radius:8px;
+    cursor:pointer;
+    transition:transform .08s ease, box-shadow .12s ease, opacity .12s;
+}
+#resetBtn{background:#94a3b8;font-weight:600}
+#btn:active, #resetBtn:active{transform:translateY(1px)}
+
+.actions{display:flex;gap:10px;align-items:center;margin-top:6px}
+
+/* student info card */
+.card{
+    display:none;
+    width:100%;
+    max-width:360px;
+    padding:18px;
+    border-radius:var(--radius);
+    border:1px solid rgba(15,23,42,0.06);
+    background:linear-gradient(180deg,var(--glass),#fbfdff);
+    box-shadow:0 12px 40px rgba(11,64,146,0.08);
+    transition:transform .14s ease, box-shadow .14s ease, border-color .12s ease, opacity .12s;
+    margin-top:6px;
+    overflow:hidden;
+}
+.card.show{display:block; opacity:1; transform:translateY(0)}
+.card .header-card{display:flex;align-items:center;gap:12px}
+.avatar{
+    width:64px;height:64px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--accent-600));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px;box-shadow:0 8px 26px rgba(11,63,159,0.12);
+}
+.card h3{margin:0 0 6px 0;font-size:18px}
+.card p{margin:4px 0;color:var(--muted)}
+
+/* subtle floating note */
+.small{font-size:0.9rem;color:var(--muted)}
+
+/* error */
+.error{color:var(--danger);font-size:0.9rem;margin-top:6px}
+.input-error{border-color:rgba(208,57,43,0.3);box-shadow:0 6px 18px rgba(208,57,43,0.06)}
+
+/* focus ring for keyboard users */
+:focus{outline:2px solid transparent;}
+:focus-visible{outline:3px dashed rgba(11,99,255,0.18);outline-offset:3px}
+
+/* small screens */
+@media (max-width:840px){
+    .container{grid-template-columns:1fr;max-width:520px}
+    .card{max-width:100%}
+}
+
+/* nice micro interactions */
+button[aria-pressed="true"]{box-shadow:0 8px 36px rgba(11,63,159,0.12)}
+
+/* help text */
+.helper{font-size:0.86rem;color:#475569;margin-top:6px}
+
+/* subtle footer */
+.footer{color:var(--muted);font-size:0.9rem;margin-top:18px}

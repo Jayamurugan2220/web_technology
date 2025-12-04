@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login (POST Method)</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1F1C2C, #928DAB);
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: rgba(255,255,255,0.15);
+            padding: 35px;
+            width: 320px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 20px white;
+            color: white;
+            backdrop-filter: blur(6px);
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .container input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        .login-btn {
+            background: gold;
+            color: black;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: white;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Login (POST)</h2>
+
+    <form method="POST" action="welcome.php">
+        <input type="text" name="username" placeholder="Enter Username">
+        <input type="password" name="password" placeholder="Enter Password">
+        <input type="submit" class="login-btn" value="Login">
+    </form>
+
+</div>
+
+</body>
+</html>
